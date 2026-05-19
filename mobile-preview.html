@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The River — Mobile Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:
+    radial-gradient(80% 60% at 50% 30%, #1a1a1a 0%, #0a0a0a 60%, #050505 100%);
+    color:#ededed;font-family:"Montserrat",sans-serif;font-size:14px;
+    overflow:hidden;
+  }
+  .grain{
+    position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .stage{
+    position:fixed;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:24px;gap:18px;
+    overflow:auto;
+  }
+
+  .caption{
+    text-align:center;color:#8a8a8a;
+    font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+  }
+  .caption b{display:block;color:#c9c4ba;font-family:"Cormorant Garamond",serif;
+    font-size:22px;letter-spacing:.04em;text-transform:none;font-weight:400;margin-bottom:6px}
+  .caption em{font-style:normal;color:#c9c4ba}
+
+  /* iPhone frame — 390×844 viewport */
+  .phone{
+    --w: 390px;
+    --h: 844px;
+    width:calc(var(--w) + 24px);
+    height:calc(var(--h) + 24px);
+    position:relative;
+    background:#0a0a0a;
+    border-radius:60px;
+    padding:12px;
+    box-shadow:
+      inset 0 0 0 2px #2a2a2a,
+      inset 0 0 0 6px #0a0a0a,
+      inset 0 0 0 8px #2a2a2a,
+      0 50px 100px -30px rgba(0,0,0,.9),
+      0 25px 50px -10px rgba(0,0,0,.7);
+    flex-shrink:0;
+  }
+  .phone__screen{
+    width:100%;height:100%;
+    border-radius:48px;
+    overflow:hidden;background:#000;
+    position:relative;
+  }
+  .phone__notch{
+    position:absolute;top:11px;left:50%;transform:translateX(-50%);
+    width:120px;height:34px;background:#000;border-radius:20px;z-index:10;
+    pointer-events:none;
+  }
+  .phone__notch::after{
+    content:"";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    width:8px;height:8px;border-radius:50%;background:#1a1a1a;
+    box-shadow:inset 0 0 2px rgba(60,60,80,.4);
+  }
+  .phone__side{
+    position:absolute;width:3px;background:#1a1a1a;
+    border-radius:2px;
+  }
+  .phone__side--vol1{left:-3px;top:160px;height:30px}
+  .phone__side--vol2{left:-3px;top:205px;height:54px}
+  .phone__side--vol3{left:-3px;top:270px;height:54px}
+  .phone__side--pwr{right:-3px;top:200px;height:90px}
+
+  .phone iframe{
+    width:100%;height:100%;border:0;display:block;
+    background:#0a0a0a;
+  }
+
+  .toolbar{
+    display:flex;gap:8px;align-items:center;background:rgba(20,20,20,.6);
+    backdrop-filter:blur(12px);
+    border:1px solid #1f1f1f;border-radius:999px;padding:6px;
+    position:relative;z-index:2;
+  }
+  .toolbar a, .toolbar button{
+    font:inherit;color:#bcbcbc;background:none;border:0;cursor:pointer;
+    padding:9px 14px;border-radius:999px;
+    font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+    transition:all .25s;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  }
+  .toolbar a:hover, .toolbar button:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .toolbar a.is-on, .toolbar button.is-on{color:#000;background:#f7f4ee}
+  .toolbar .sep{width:1px;height:18px;background:#222}
+
+  @media (max-height:900px){
+    .phone{--w:340px; --h:736px; border-radius:54px}
+    .phone__screen{border-radius:42px}
+    .phone__notch{top:9px;width:108px;height:30px}
+  }
+  @media (max-height:780px){
+    .phone{--w:300px; --h:650px; border-radius:48px}
+    .phone__screen{border-radius:38px}
+    .phone__notch{top:8px;width:96px;height:26px}
+  }
+  @media (max-width:520px){
+    .stage{padding:12px;gap:10px}
+    .phone{--w:calc(100vw - 60px); --h:calc(100svh - 110px); border-radius:42px}
+    .phone__screen{border-radius:34px}
+    .phone__notch{width:96px;height:28px;top:9px}
+    .caption b{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="stage">
+  <div class="caption">
+    <b>The River — Mobile View</b>
+    iPhone <em>14 Pro</em> · 390 × 844
+  </div>
+
+  <div class="phone" aria-label="iPhone preview">
+    <span class="phone__side phone__side--vol1"></span>
+    <span class="phone__side phone__side--vol2"></span>
+    <span class="phone__side phone__side--vol3"></span>
+    <span class="phone__side phone__side--pwr"></span>
+    <div class="phone__screen">
+      <div class="phone__notch"></div>
+      <iframe id="frame" src="index.html" title="The River Barbershop"></iframe>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button data-act="top">↑ Top</button>
+    <button data-act="services">Services</button>
+    <button data-act="about">About</button>
+    <button data-act="location">Location</button>
+    <button data-act="footer">Contact</button>
+    <span class="sep"></span>
+    <button data-act="drawer">☰ Open Menu</button>
+    <button data-act="book">Boek Nu</button>
+    <span class="sep"></span>
+    <a href="The River Barbershop.html" target="_blank">↗ Open Full</a>
+  </div>
+</div>
+
+<script>
+  const frame = document.getElementById('frame');
+  const act = {
+    top:      ()=> frame.contentWindow?.scrollTo({top:0, behavior:'smooth'}),
+    services: ()=> frame.contentDocument?.getElementById('services')?.scrollIntoView({behavior:'smooth'}),
+    about:    ()=> frame.contentDocument?.getElementById('about')?.scrollIntoView({behavior:'smooth'}),
+    location: ()=> frame.contentDocument?.getElementById('location')?.scrollIntoView({behavior:'smooth'}),
+    footer:   ()=> frame.contentDocument?.getElementById('footer')?.scrollIntoView({behavior:'smooth'}),
+    drawer:   ()=> frame.contentDocument?.getElementById('navBurger')?.click(),
+    book:     ()=> frame.contentDocument?.querySelector('[data-open-modal]')?.click(),
+  };
+  document.querySelectorAll('.toolbar [data-act]').forEach(b=>{
+    b.addEventListener('click', ()=>{ try{ act[b.dataset.act]?.(); }catch(e){} });
+  });
+</script>
+</body>
+</html>
