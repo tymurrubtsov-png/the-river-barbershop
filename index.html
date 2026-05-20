@@ -172,6 +172,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero__ctas{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp 1s var(--ease) .75s forwards}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
+/* Spinner styling for premium button loading state */
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-top-color: var(--soft);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-left: 10px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 .hero__right{display:flex;flex-direction:column;gap:28px;padding-bottom:8px;opacity:0;animation:fadeUp 1s var(--ease) .9s forwards}
 .hero__stat{border-top:1px solid var(--line);padding-top:18px}
 .hero__stat .k{font-family:var(--serif);font-size:48px;line-height:1;color:var(--ink-2)}
@@ -814,7 +829,7 @@ footer{background:#050505;border-top:1px solid var(--line);padding:80px 0 30px}
       <button class="btn btn--solid" data-open-modal data-drawer-link><span data-i18n="nav.book">Boek Nu</span> <span class="arrow"></span></button>
       <div class="drawer__contact">
         Pletterijkade 2, 2515 SE Den Haag<br>
-        <a href="tel:+31701234567">+31 (0)70 123 45 67</a> · <a href="mailto:hello@theriver.nl">hello@theriver.nl</a>
+        <a href="tel:+31685670796">+31 6 85 67 07 96</a> · <a href="mailto:gorilla93656@gmail.com">gorilla93656@gmail.com</a>
       </div>
     </div>
   </div>
@@ -822,7 +837,7 @@ footer{background:#050505;border-top:1px solid var(--line);padding:80px 0 30px}
 
 <!-- STICKY MOBILE CTA -->
 <div class="mcta" id="mcta" aria-hidden="true">
-  <a class="call" href="tel:+31701234567" aria-label="Bel ons">
+  <a class="call" href="tel:+31685670796" aria-label="Bel ons">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
   </a>
   <button class="btn btn--solid" data-open-modal><span data-i18n="nav.book">Boek Nu</span> <span class="arrow"></span></button>
@@ -992,7 +1007,7 @@ footer{background:#050505;border-top:1px solid var(--line);padding:80px 0 30px}
         <dl class="loc-rows">
           <div class="loc-row"><dt data-i18n="loc.addr">Adres</dt><dd><em>Pletterijkade 2</em><br>2515 SE Den Haag<br>Nederland</dd></div>
           <div class="loc-row"><dt data-i18n="loc.hours">Openingstijden</dt><dd data-i18n-html="loc.hoursv">Elke dag · 10:00 – 20:00</dd></div>
-          <div class="loc-row"><dt data-i18n="loc.contact">Contact</dt><dd>+31 (0)70 123 45 67<br>hello@theriver.nl</dd></div>
+          <div class="loc-row"><dt data-i18n="loc.contact">Contact</dt><dd>+31 6 85 67 07 96<br>gorilla93656@gmail.com</dd></div>
 
         </dl>
         <div style="margin-top:36px">
@@ -1034,7 +1049,7 @@ footer{background:#050505;border-top:1px solid var(--line);padding:80px 0 30px}
       <div class="foot__col">
         <h5 data-i18n="foot.contact">Contact</h5>
         <ul>
-          <li><a href="tel:+31701234567">+31 (0)70 123 45 67</a></li>
+          <li><a href="tel:+31685670796">+31 6 85 67 07 96</a></li>
           <li><a href="mailto:hello@theriver.nl">hello@theriver.nl</a></li>
           <li><a href="#" data-open-modal data-i18n="foot.book">Maak een afspraak →</a></li>
         </ul>
@@ -1148,23 +1163,21 @@ footer{background:#050505;border-top:1px solid var(--line);padding:80px 0 30px}
           <h3 class="step__title" data-i18n="m.h3">Jouw gegevens</h3>
         </div>
         <div class="form">
-          <div class="fld"><label data-i18n="m.fn">Voornaam</label><input type="text" placeholder="Daniel" /></div>
-          <div class="fld"><label data-i18n="m.ln">Achternaam</label><input type="text" placeholder="Visser" /></div>
-          <div class="fld"><label data-i18n="m.em">E-mail</label><input type="email" placeholder="daniel@email.com" /></div>
-          <div class="fld"><label data-i18n="m.ph">Telefoon</label><input type="tel" placeholder="+31 6 12 34 56 78" /></div>
+          <div class="fld"><label data-i18n="m.fn">Voornaam</label><input type="text" id="bookingFirstName" placeholder="Daniel" required /></div>
+          <div class="fld"><label data-i18n="m.ln">Achternaam</label><input type="text" id="bookingLastName" placeholder="Visser" required /></div>
+          <div class="fld"><label data-i18n="m.em">E-mail</label><input type="email" id="bookingEmail" placeholder="daniel@email.com" required /></div>
+          <div class="fld"><label data-i18n="m.ph">Telefoon</label><input type="tel" id="bookingPhone" placeholder="+31 6 12 34 56 78" required /></div>
           <div class="fld full">
             <label data-i18n="m.bar">Voorkeur barbier</label>
             <div class="barber-pick" role="radiogroup">
               <button type="button" class="is-on" data-barber=""><span class="avatar is-none">?</span><span class="name" data-i18n="m.any">Geen</span></button>
               <button type="button" data-barber="David"><span class="avatar"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=facearea&facepad=2&w=200&q=70" alt=""></span><span class="name">David</span></button>
               <button type="button" data-barber="Lukas"><span class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2&w=200&q=70" alt=""></span><span class="name">Lukas</span></button>
-              <button type="button" data-barber="Mira"><span class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=200&q=70" alt=""></span><span class="name">Mira</span></button>
-              <button type="button" data-barber="Jonas"><span class="avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=200&q=70" alt=""></span><span class="name">Jonas</span></button>
             </div>
           </div>
           <div class="fld full">
             <label data-i18n="m.notes">Opmerkingen voor de barbier</label>
-            <textarea data-i18n-ph="m.notesp" placeholder="Iets wat we moeten weten — lengte, scheiding, gevoeligheden…"></textarea>
+            <textarea id="bookingNotes" data-i18n-ph="m.notesp" placeholder="Iets wat we moeten weten — lengte, scheiding, gevoeligheden…"></textarea>
           </div>
         </div>
         <div class="step__foot">
@@ -1541,11 +1554,66 @@ document.querySelectorAll('.svc[data-svc]').forEach(card=>{
 });
 
 /* confirm */
-document.querySelector('[data-confirm]').addEventListener('click', ()=>{
-  document.getElementById('cService').textContent = state.svcLabel + ' · €' + state.svcPrice;
-  document.getElementById('cWhen').textContent = fmtDate(state.date) + ' · ' + state.time;
-  document.getElementById('cRef').textContent = 'TR–' + Math.floor(1000 + Math.random()*8999);
-  cur = 4; syncSteps();
+const API_URL = 'https://script.google.com/macros/s/AKfycby7Wxl8KS8q23yM20uMRnbN4p7LyAmwwTMpkX0wa429ux7BpZrh2yVIeexywaDeJ0d1rw/exec';
+
+document.querySelector('[data-confirm]').addEventListener('click', async ()=>{
+  const btn = document.querySelector('[data-confirm]');
+  
+  // Basic validation
+  const firstName = document.getElementById('bookingFirstName').value.trim();
+  const lastName = document.getElementById('bookingLastName').value.trim();
+  const email = document.getElementById('bookingEmail').value.trim();
+  const phone = document.getElementById('bookingPhone').value.trim();
+  const notes = document.getElementById('bookingNotes').value.trim();
+  
+  if(!firstName || !lastName || !email || !phone) {
+    alert(currentLang === 'nl' ? 'Vul alstublieft alle verplichte velden in.' : 'Please fill in all required fields.');
+    return;
+  }
+  
+  // Set loading state
+  btn.disabled = true;
+  const originalText = btn.innerHTML;
+  btn.innerHTML = currentLang === 'nl' ? 'Verwerken... <span class="spinner"></span>' : 'Processing... <span class="spinner"></span>';
+  
+  const payload = {
+    firstName,
+    lastName,
+    email,
+    phone,
+    service: state.svcLabel,
+    price: state.svcPrice,
+    date: fmtDate(state.date),
+    time: state.time,
+    barber: state.barber,
+    notes
+  };
+
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      mode: 'no-cors', // standard workaround for Apps Script redirect CORS issues
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    
+    // With no-cors, we can't inspect the body, but the post succeeded. 
+    // We generate a local reference fallback if the response body is opaque.
+    const ref = 'TR-' + Math.floor(1000 + Math.random()*8999);
+    
+    document.getElementById('cService').textContent = state.svcLabel + ' · €' + state.svcPrice;
+    document.getElementById('cWhen').textContent = fmtDate(state.date) + ' · ' + state.time;
+    document.getElementById('cRef').textContent = ref;
+    
+    cur = 4;
+    syncSteps();
+  } catch (err) {
+    console.error(err);
+    alert(currentLang === 'nl' ? 'Er is een fout opgetreden. Probeer het opnieuw.' : 'An error occurred. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+  }
 });
 
 initCal();
